@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtrapaWifi v2.0 - Kali Edition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-orbs">
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="40" r="3" fill="url(#g1)"/>
+                    <path d="M12 28a16.97 16.97 0 0 1 24 0" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M4 20a28.28 28.28 0 0 1 40 0" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M-2 13a36 36 0 0 1 52 0" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="48" y2="48">
+                            <stop stop-color="#00f0ff"/>
+                            <stop offset="1" stop-color="#b44aff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div>
+                <div class="logo-text">AtrapaWifi</div>
+                <div class="logo-sub">Kali Linux Edition // aircrack-ng + hashcat</div>
+            </div>
+        </div>
+        <div class="header-status">
+            <div class="status-item">
+                <div class="status-dot" id="connectionStatus"></div>
+                <span>SYSTEM ONLINE</span>
+            </div>
+            <div class="status-item" id="monitorStatus" style="display:none">
+                <div class="status-dot" style="background:#b44aff;box-shadow:0 0 8px #b44aff"></div>
+                <span id="monitorLabel">MONITOR MODE</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Nav Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="setup">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                Setup
+            </button>
+            <button class="nav-tab" data-tab="scanner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 8.5a18 18 0 0 1 21 0"/><path d="M5.5 12.5a12 12 0 0 1 13 0"/><path d="M9.5 16.5a6 6 0 0 1 5 0"/><circle cx="12" cy="20" r="1"/></svg>
+                Scanner
+                <span class="badge" id="networkCount">0</span>
+            </button>
+            <button class="nav-tab" data-tab="capture">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Capture
+            </button>
+            <button class="nav-tab" data-tab="crack">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Crack
+            </button>
+            <button class="nav-tab" data-tab="terminal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Terminal
+            </button>
+            <button class="nav-tab" data-tab="learn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Learn
+            </button>
+        </nav>
+
+        <!-- ========== SETUP TAB ========== -->
+        <div class="tab-content active" id="setup">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Interface Setup</h2>
+                    <button class="btn btn-ghost" onclick="loadInterfaces()">Refresh</button>
+                </div>
+                <p style="color:var(--text-secondary);margin-bottom:1rem;font-size:0.85rem">Select your wireless adapter and enable monitor mode to begin.</p>
+                <div id="interfaceList" class="network-list">
+                    <div class="empty-state"><p>Loading interfaces...</p></div>
+                </div>
+                <div style="display:flex;gap:1rem;margin-top:1.2rem;flex-wrap:wrap">
+                    <button class="btn btn-primary" id="enableMonitorBtn" disabled onclick="enableMonitor()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        ENABLE MONITOR MODE
+                    </button>
+                    <button class="btn btn-danger" id="disableMonitorBtn" style="display:none" onclick="disableMonitor()">
+                        DISABLE MONITOR MODE
+                    </button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:1.5rem">
+                <div class="card-header">
+                    <h2 class="card-title">Hashcat GPU Info</h2>
+                </div>
+                <div id="hashcatInfo" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-secondary)">
+                    Loading...
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SCANNER TAB ========== -->
+        <div class="tab-content" id="scanner">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Network Discovery</h2>
+                    <div class="scan-controls">
+                        <div class="scan-animation" id="scanAnimation">
+                            <div class="radar"></div>
+                            <span>Scanning...</span>
+                        </div>
+                        <select class="form-select" id="scanDuration" style="width:auto;padding:0.5rem">
+                            <option value="5">5 sec</option>
+                            <option value="10" selected>10 sec</option>
+                            <option value="20">20 sec</option>
+                            <option value="30">30 sec</option>
+                        </select>
+                        <button class="btn btn-primary" id="scanBtn" onclick="scanNetworks()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            SCAN
+                        </button>
+                    </div>
+                </div>
+                <div class="network-list" id="networkList">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:60px;height:60px;opacity:0.3;margin-bottom:1rem"><path d="M1.5 8.5a18 18 0 0 1 21 0"/><path d="M5.5 12.5a12 12 0 0 1 13 0"/><circle cx="12" cy="20" r="1"/></svg>
+                        <h3>No Networks Scanned</h3>
+                        <p>Enable monitor mode first, then click SCAN.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CAPTURE TAB ========== -->
+        <div class="tab-content" id="capture">
+            <!-- Target Display -->
+            <div class="target-display" id="targetDisplay">
+                <div class="target-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div class="target-info">
+                    <h4 id="targetSSID">No target selected</h4>
+                    <span id="targetBSSID">Select a network from the scanner</span>
+                </div>
+            </div>
+
+            <div class="attack-panel">
+                <!-- Handshake Capture -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">4-Way Handshake</h2>
+                    </div>
+                    <p style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:1rem">
+                        Captures WPA handshake via deauthentication. Requires a client to be connected to the target.
+                    </p>
+                    <button class="btn btn-success" id="captureHandshakeBtn" disabled onclick="captureHandshake()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        CAPTURE HANDSHAKE
+                    </button>
+                </div>
+
+                <!-- PMKID Capture -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">PMKID Attack</h2>
+                    </div>
+                    <p style="color:var(--text-secondary);font-size:0.8rem;margin-bottom:1rem">
+                        Captures PMKID from the AP's first EAPOL frame. <strong>No client needed!</strong> Works on most modern routers.
+                    </p>
+                    <button class="btn btn-danger" id="capturePMKIDBtn" disabled onclick="capturePMKID()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        CAPTURE PMKID
+                    </button>
+                </div>
+            </div>
+
+            <!-- Capture Status -->
+            <div class="card" id="captureStatusCard" style="margin-top:1.5rem;display:none">
+                <div class="card-header">
+                    <h2 class="card-title">Capture Status</h2>
+                    <button class="btn btn-danger" onclick="stopCapture()" id="stopCaptureBtn" style="display:none">STOP</button>
+                </div>
+                <div id="captureStatusBody" style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--text-secondary)">
+                    Waiting...
+                </div>
+            </div>
+
+            <!-- Captured Files -->
+            <div class="card" style="margin-top:1.5rem">
+                <div class="card-header">
+                    <h2 class="card-title">Captured Files</h2>
+                    <button class="btn btn-ghost" onclick="loadCaptures()">Refresh</button>
+                </div>
+                <div id="capturesList" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem">
+                    <p style="color:var(--text-dim)">No captures yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CRACK TAB ========== -->
+        <div class="tab-content" id="crack">
+            <div class="attack-panel">
+                <!-- aircrack-ng -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">aircrack-ng (CPU)</h2>
+                    </div>
+                    <div class="attack-config">
+                        <div class="form-group">
+                            <label class="form-label">Capture File (.cap)</label>
+                            <select class="form-select" id="aircrackCapFile"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Wordlist</label>
+                            <select class="form-select" id="aircrackWordlist"></select>
+                        </div>
+                        <button class="btn btn-success" id="startAircrackBtn" onclick="startAircrack()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            CRACK WITH AIRCRACK-NG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- hashcat -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">hashcat (GPU)</h2>
+                    </div>
+                    <div class="attack-config">
+                        <div class="form-group">
+                            <label class="form-label">Hash File (.hc22000)</label>
+                            <select class="form-select" id="hashcatHashFile"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Attack Mode</label>
+                            <select class="form-select" id="hashcatMode" onchange="toggleHashcatOptions()">
+                                <option value="dictionary">Dictionary</option>
+                                <option value="bruteforce">Brute Force (Mask)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="hashcatWordlistGroup">
+                            <label class="form-label">Wordlist</label>
+                            <select class="form-select" id="hashcatWordlist"></select>
+                        </div>
+                        <div class="form-group" id="hashcatRulesGroup">
+                            <label class="form-label" style="display:flex;align-items:center;gap:8px">
+                                <input type="checkbox" id="hashcatRules"> Apply Rules (best64.rule)
+                            </label>
+                            <span style="font-size:0.7rem;color:var(--text-dim)">Multiplies wordlist by applying common transformations</span>
+                        </div>
+                        <div class="form-group" id="hashcatMaskGroup" style="display:none">
+                            <label class="form-label">Mask Pattern</label>
+                            <input type="text" class="form-input" id="hashcatMask" value="?d?d?d?d?d?d?d?d" placeholder="?d=digit ?l=lower ?u=upper ?a=all">
+                            <span style="font-size:0.7rem;color:var(--text-dim)">?d=0-9 ?l=a-z ?u=A-Z ?a=all ?s=special</span>
+                        </div>
+                        <button class="btn btn-danger" id="startHashcatBtn" onclick="startHashcat()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            CRACK WITH HASHCAT (GPU)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stop Button -->
+            <div style="text-align:center;margin-top:1rem">
+                <button class="btn btn-danger" id="stopCrackBtn" style="display:none" onclick="stopCrack()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                    STOP ATTACK
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-section" id="progressSection">
+                <div class="card" style="margin-top:1.5rem">
+                    <div class="card-header"><h2 class="card-title">Cracking Progress</h2></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statSpeed">0</div>
+                            <div class="stat-label">Speed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statProgress">0%</div>
+                            <div class="stat-label">Progress</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTested">0</div>
+                            <div class="stat-label">Tested</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statETA">--</div>
+                            <div class="stat-label">ETA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TERMINAL TAB ========== -->
+        <div class="tab-content" id="terminal">
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                    <span class="terminal-title">root@kali:~# atrapa-wifi --verbose</span>
+                </div>
+                <div class="terminal-body" id="terminalBody"></div>
+            </div>
+        </div>
+
+        <!-- ========== LEARN TAB ========== -->
+        <div class="tab-content" id="learn">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 8.5a18 18 0 0 1 21 0"/><path d="M5.5 12.5a12 12 0 0 1 13 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+                    <h3>How WiFi Cracking Works</h3>
+                    <p>WPA2 uses a 4-way handshake for authentication. By capturing this handshake, we can test passwords <strong>offline</strong> at millions per second. The password is never sent in clear text — instead, we compute the PMK (Pairwise Master Key) from each candidate and compare it against the captured handshake.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+                    <h3>Handshake vs PMKID</h3>
+                    <p><strong>Handshake:</strong> Requires a client connected to AP. We deauth the client, forcing reconnection, and capture the 4-way exchange.<br><strong>PMKID:</strong> Extracted from the AP's first EAPOL frame. No client needed! Discovered in 2018, works on most WPA2 routers.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                    <h3>aircrack-ng vs hashcat</h3>
+                    <p><strong>aircrack-ng:</strong> CPU-based, ~2,000-10,000 passwords/sec. Works everywhere.<br><strong>hashcat:</strong> GPU-accelerated, ~50,000-500,000+ passwords/sec with a decent GPU. Supports advanced attacks: rules, masks, combinator, hybrid.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3>Protection</h3>
+                    <p>Use WPA3 (SAE) when available. Choose random passwords of 15+ characters. Disable WPS. Use MAC filtering as an extra layer. Monitor your network for deauth attacks. Keep router firmware updated.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+                    <h3>Legal Warning</h3>
+                    <p>This tool is for <strong>authorized testing only</strong>. Accessing networks without permission is illegal under CFAA (US), Computer Misuse Act (UK), and equivalent laws worldwide. Always get written authorization before testing any network you don't own.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                    <h3>Realistic Expectations</h3>
+                    <p><strong>Will crack:</strong> Common passwords, dictionary words, ISP defaults, short numeric passwords, patterns.<br><strong>Won't crack:</strong> Long random passwords (15+ chars), WPA3 networks, properly configured enterprise WiFi. No tool can guarantee 100% success.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>PASSWORD CRACKED</h2>
+            <p style="color:var(--text-secondary)">Network password successfully recovered</p>
+            <div class="password-reveal" id="modalPassword">********</div>
+            <div class="stats-row">
+                <span id="modalMethod">aircrack-ng</span>
+                <span>|</span>
+                <span id="modalTime">0s</span>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()" style="margin-top:1rem">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

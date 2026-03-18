@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(curl -L -o rockyou.txt.gz \"https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt\" --max-time 300)",
+      "Bash(curl -L -k -o rockyou.txt \"https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt\" --max-time 300)",
+      "Bash(timeout 8 python -c \":*)",
+      "Bash(timeout 10 python app.py)",
+      "Bash(python -c \":*)",
+      "Bash(node -e \":*)",
+      "Bash(gh repo:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
